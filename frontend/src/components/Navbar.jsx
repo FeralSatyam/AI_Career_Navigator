@@ -4,7 +4,7 @@ import { NavLink, useLocation } from 'react-router-dom'
 const Navbar = () => {
   const { pathname } = useLocation()
 
-  if (pathname === '/dashboard') {
+  if (['/gap-analysis', '/dashboard', '/roadmap', '/community', '/export'].includes(pathname)) {
     return (
       <nav className='flex h-[78px] w-full items-center px-[11%] text-[14px] font-medium text-[#2b2118]'>
         <NavLink to='/dashboard' className='flex items-center gap-3 text-[18px] font-extrabold'>
@@ -14,11 +14,11 @@ const Navbar = () => {
           Waypoint
         </NavLink>
         <div className='ml-auto flex items-center gap-[34px]'>
-          <NavLink to='' className='hover:text-[#c77740]'>Gap analysis</NavLink>
-          <NavLink to='/dashboard' className='rounded-full bg-[#f4e4c9] px-4 py-2'>Dashboard</NavLink>
-          <NavLink to='' className='hover:text-[#c77740]'>Roadmap</NavLink>
-          <NavLink to='' className='hover:text-[#c77740]'>Community</NavLink>
-          <NavLink to='' className='hover:text-[#c77740]'>PDF export</NavLink>
+          <NavLink to='/gap-analysis' className={({ isActive }) => isActive ? 'rounded-full bg-[#ffe3d4] px-4 py-2' : 'hover:text-[#c77740]'}>Gap analysis</NavLink>
+          <NavLink to='/dashboard' className={({ isActive }) => isActive ? 'rounded-full bg-[#f4e4c9] px-4 py-2' : 'hover:text-[#c77740]'}>Dashboard</NavLink>
+          <NavLink to='/roadmap' className={({ isActive }) => isActive ? 'rounded-full bg-[#ffe3d4] px-4 py-2' : 'hover:text-[#c77740]'}>Roadmap</NavLink>
+          <NavLink to='/community' className={({ isActive }) => isActive ? 'rounded-full bg-[#ffe3d4] px-4 py-2' : 'hover:text-[#c77740]'}>Community</NavLink>
+          <NavLink to='/export' className={({ isActive }) => isActive ? 'rounded-full bg-[#ffe3d4] px-4 py-2' : 'hover:text-[#c77740]'}>PDF export</NavLink>
           <button type='button' className='flex h-[34px] w-[34px] items-center justify-center rounded-full bg-[#d07d48] text-[11px] text-white'>
             RK
           </button>
