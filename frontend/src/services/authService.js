@@ -15,6 +15,7 @@ export const register = async(email, full_name, password, university, year_of_st
         return response;
     } catch (error){
         console.error(error)
+        throw error;
     }
 }
 
@@ -32,6 +33,7 @@ export const login = async(email, password) => {
     }
     catch(error){
         console.error(error)
+        throw error;
     }
 }
 

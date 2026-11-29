@@ -6,12 +6,12 @@ import itemsRouter from "./routes/items.js";
 import cors from 'cors';
 
 dotenv.config();
-console.log("FRONTEND_URI from env:", process.env.FRONTEND_URI);
 connectDB();
 
 const app = express();
 const PORT = process.env.PORT;
-const allowedOrigins = [process.env.FRONTEND_URI]
+const frontendOrigin = process.env.FRONTEND_URI?.replace(/\/+$/, '');
+const allowedOrigins = frontendOrigin ? [frontendOrigin] : [];
 
 
 app.use(cors({
